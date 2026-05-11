@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+:root {
+  --font-display: 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  --sage-50: hsl(155, 40%, 96%);
+  --sage-100: hsl(155, 35%, 90%);
+  --sage-200: hsl(155, 30%, 80%);
+  --sage-600: hsl(155, 30%, 40%);
+  --sage-700: hsl(155, 32%, 34%);
+
+  --indigo-50: hsl(230, 60%, 96%);
+  --indigo-100: hsl(230, 55%, 90%);
+  --indigo-500: hsl(230, 50%, 55%);
+  --indigo-600: hsl(230, 52%, 48%);
+  --indigo-700: hsl(230, 55%, 40%);
+
+  --surface-tint: hsl(155, 25%, 97%);
+  --card-hover: hsl(155, 20%, 94%);
+
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-card-hover: 0 4px 12px rgba(0,0,0,0.10), 0 8px 24px rgba(0,0,0,0.06);
+
+  --radius-card: 14px;
+  --radius-badge: 999px;
+
+  --transition-snappy: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.brand-card {
+  background: hsl(var(--card));
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid hsl(var(--border));
+  transition: box-shadow var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.brand-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.status-badge {
+  border-radius: var(--radius-badge);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 2px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.status-scheduled {
+  background: var(--indigo-50);
+  color: var(--indigo-600);
+}
+
+.status-confirmed {
+  background: var(--sage-100);
+  color: var(--sage-700);
+}
+
+.status-cancelled {
+  background: hsl(0, 90%, 96%);
+  color: hsl(0, 65%, 48%);
+}
+
+.status-completed {
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+}
+
+.status-pending {
+  background: hsl(38, 100%, 95%);
+  color: hsl(38, 85%, 38%);
+}
+
+.status-available {
+  background: var(--sage-100);
+  color: var(--sage-700);
+}
+
+.status-reviewed {
+  background: var(--indigo-50);
+  color: var(--indigo-600);
+}
+
+.status-approved {
+  background: var(--sage-100);
+  color: var(--sage-700);
+}
+
+.status-denied {
+  background: hsl(0, 90%, 96%);
+  color: hsl(0, 65%, 48%);
+}
+
+.status-sent-to-pharmacy {
+  background: var(--indigo-50);
+  color: var(--indigo-600);
+}
+
+.status-draft {
+  background: hsl(38, 100%, 95%);
+  color: hsl(38, 85%, 38%);
+}
+
+.status-submitted {
+  background: var(--sage-100);
+  color: var(--sage-700);
+}
+
+.status-signed {
+  background: var(--indigo-50);
+  color: var(--indigo-600);
+}
+
+.quick-action-tile {
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: transform var(--transition-snappy), box-shadow var(--transition-snappy);
+  border: 1px solid transparent;
+}
+
+.quick-action-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.sidebar-nav {
+  background: hsl(var(--card));
+  border-right: 1px solid hsl(var(--border));
+}
+
+.thread-row {
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 1rem;
+  cursor: pointer;
+  transition: background var(--transition-snappy);
+}
+
+.thread-row:hover {
+  background: var(--surface-tint);
+}
+
+.thread-row.active {
+  background: var(--indigo-50);
+  border-left: 3px solid var(--indigo-500);
+}
+
+.thread-row.unread {
+  background: var(--sage-50);
+}
